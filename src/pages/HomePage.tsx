@@ -15,7 +15,7 @@ export function HomePage() {
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(15,154,134,0.16),_transparent_30%),radial-gradient(circle_at_bottom_right,_rgba(244,157,55,0.18),_transparent_28%)]" />
         <div className="relative grid gap-8 xl:grid-cols-[1.15fr_0.85fr]">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.32em] text-accent">Club Match Demo</p>
+            <p className="text-xs font-bold uppercase tracking-[0.32em] text-accent">校园社团匹配</p>
             <h1 className="mt-4 text-4xl font-display font-bold leading-tight text-ink md:text-6xl">
               发现更适合你的
               <span className="text-accent">校园社团</span>
@@ -35,18 +35,18 @@ export function HomePage() {
               <button
                 type="button"
                 onClick={() =>
-                  document.getElementById("demo-flow")?.scrollIntoView({ behavior: "smooth" })
+                  document.getElementById("matching-flow")?.scrollIntoView({ behavior: "smooth" })
                 }
                 className="rounded-full border border-line bg-white px-8 py-4 text-lg font-semibold text-ink transition-all hover:border-accent hover:text-accent"
               >
-                先看演示路径
+                了解使用流程
               </button>
             </div>
             <div className="mt-8 grid gap-3 sm:grid-cols-3">
               {[
                 "规则排序稳定输出 Top 5",
                 "报名后自动沉淀到我的申请",
-                "社团侧直接复用同一份匹配快照",
+                "具备权限时可切到社团管理视图",
               ].map((item) => (
                 <div
                   key={item}
@@ -60,7 +60,7 @@ export function HomePage() {
 
           <div className="grid gap-4 rounded-[2rem] border border-line/70 bg-white/75 p-5">
             <div>
-              <p className="text-xs uppercase tracking-[0.28em] text-muted">当前演示画像</p>
+              <p className="text-xs uppercase tracking-[0.28em] text-muted">当前匹配画像</p>
               <h2 className="mt-2 font-display text-2xl text-ink">{bundle.persona.title}</h2>
               <p className="mt-3 text-sm leading-7 text-muted">{bundle.persona.summary}</p>
             </div>
@@ -86,15 +86,15 @@ export function HomePage() {
         </div>
       </section>
 
-      <section id="demo-flow" className="mt-8 grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
+      <section id="matching-flow" className="mt-8 grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
         <article className="rounded-5xl border border-line/70 bg-surface/85 p-6 shadow-panel">
-          <p className="font-display text-xs uppercase tracking-[0.32em] text-muted">3 Minute Demo</p>
-          <h2 className="mt-3 font-display text-3xl text-ink">三分钟演示可以这样讲</h2>
+          <p className="font-display text-xs uppercase tracking-[0.32em] text-muted">使用流程</p>
+          <h2 className="mt-3 font-display text-3xl text-ink">三步完成社团匹配</h2>
           <div className="mt-5 grid gap-3">
             {[
-              "1. 先做智能测评，强调这一步收集的是兴趣、时间、成长目标和氛围偏好。",
-              "2. 进入画像页和推荐页，展示“规则引擎先出结论，AI 只做补充解释”的可信链路。",
-              "3. 打开社团详情页一键报名，再切到“我的申请”和“社团侧”证明双边闭环。",
+              "1. 先完成智能测评，系统会收集你的兴趣、时间、成长目标和社团氛围偏好。",
+              "2. 进入画像页和推荐页，查看匹配结论、推荐理由与风险提醒。",
+              "3. 打开社团详情页完成报名，再到“我的申请”；如具备权限，再切到“社团管理”查看记录同步。",
             ].map((item) => (
               <div
                 key={item}
@@ -107,7 +107,7 @@ export function HomePage() {
         </article>
 
         <article className="rounded-5xl border border-line/70 bg-surface/85 p-6 shadow-panel">
-          <p className="font-display text-xs uppercase tracking-[0.32em] text-muted">Top Picks</p>
+          <p className="font-display text-xs uppercase tracking-[0.32em] text-muted">推荐榜单</p>
           <h2 className="mt-3 font-display text-3xl text-ink">当前画像下的热门推荐</h2>
           <div className="mt-5 grid gap-4 lg:grid-cols-3">
             {featuredMatches.map((match) => (
@@ -150,16 +150,16 @@ export function HomePage() {
       <section className="mt-8 grid gap-6 lg:grid-cols-3">
         {[
           {
-            title: "规则结果先行",
-            description: "即使没有 AI Key，画像、Top 5、详情页和报名链路也能完整演示。",
+            title: "推荐稳定可解释",
+            description: "推荐结果由固定规则计算，切换排序视角时依然能清楚说明每个社团为何靠前。",
           },
           {
-            title: "报名后立即闭环",
-            description: "报名记录会把匹配分、理由摘要和画像标签一起写入 localStorage 并跨页复用。",
+            title: "报名记录即时同步",
+            description: "完成报名后，匹配分、理由摘要和画像标签会同步出现在申请记录中。",
           },
           {
-            title: "GitHub Pages 友好",
-            description: "使用 HashRouter 和自动 base 配置，刷新子路由不会因为静态托管而失效。",
+            title: "学生与社团双向联动",
+            description: "同一份报名记录会同时驱动学生端申请列表和有权限的社团管理候选人视图，信息保持一致。",
           },
         ].map((item) => (
           <article

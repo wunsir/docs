@@ -20,7 +20,7 @@ export function AiSettingsPanel() {
   return (
     <PanelCard
       title="AI 设置"
-      eyebrow="BYOK"
+      eyebrow="可选增强"
       actions={
         <span className="rounded-full border border-line/80 bg-white/80 px-3 py-2 text-xs uppercase tracking-[0.24em] text-muted">
           {statusLabel}

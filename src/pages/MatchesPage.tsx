@@ -9,7 +9,7 @@ import type { SortMode } from "../features/matching/types";
 import { usePageTitle } from "../hooks/usePageTitle";
 
 const sortModeDescriptions: Record<SortMode, string> = {
-  "best-fit": "优先保留综合适配度最高的社团，适合演示“为什么它就是最适合我”。",
+  "best-fit": "优先保留综合适配度最高的社团，适合先看整体匹配程度。",
   growth: "适当提高成长和技能维度的权重，更适合想主动冲高回报的人。",
   "time-save": "把时间承载放到更高权重，适合课业较满、希望先稳住节奏的人。",
 };
@@ -22,22 +22,21 @@ export function MatchesPage() {
 
   return (
     <PageScaffold
-      eyebrow="Top Recommendations"
+      eyebrow="推荐结果"
       title={`基于你的测评结果，当前优先推荐这 ${topMatches.length} 个社团`}
       description="最终名次始终由规则引擎负责。你可以切换不同排序视角，但无论是否开启 AI，社团名单、分数和报名链路都稳定可用。"
-      routePath="/matches"
       moduleHints={[
         "先看排名，再看每张卡的推荐理由、时间诊断和风险提醒。",
-        "每个维度都会给出分数与解释，评委可以直接理解为什么它排在前面。",
-        "从这里进入详情页报名，会把当前匹配快照同步到“我的申请”和社团侧候选池。",
+        "每个维度都会给出分数与解释，方便快速理解为什么它排在前面。",
+        "从这里进入详情页报名，会把当前匹配快照同步到“我的申请”和社团管理候选池。",
       ]}
       nextSteps={[
         "切换排序视角，感受“最适合 / 最能成长 / 最省时间”之间的差异。",
         "打开任一社团详情页，查看更具体的收益、风险和活动方式。",
-        "完成报名后再切到“我的申请”和“社团侧”验证双边闭环。",
+        "完成报名后再切到“我的申请”和“社团管理”查看信息同步。",
       ]}
     >
-      <PanelCard title="排序视角" eyebrow="Sort Modes">
+      <PanelCard title="排序视角" eyebrow="推荐排序">
         <div className="flex flex-wrap gap-3">
           {Object.entries(sortModeLabels).map(([value, label]) => {
             const active = value === sortMode;
@@ -64,13 +63,13 @@ export function MatchesPage() {
       </PanelCard>
 
       <AiDeepAnalysisPanel
-        eyebrow="AI Match Advisor"
+        eyebrow="AI 推荐分析"
         title="AI 深度推荐解读"
         description="AI 只会对当前 Top 推荐做语言化总结、风险提示和报名建议，不会改变规则引擎已经算出的名次与分数。"
         buildRequest={() => buildMatchesAnalysisRequest(bundle)}
       />
 
-      <PanelCard title="Top 5 推荐" eyebrow="Match Cards">
+      <PanelCard title="推荐列表" eyebrow="社团卡片">
         <div className="grid gap-4">
           {topMatches.map((match, index) => (
             <article
@@ -91,7 +90,7 @@ export function MatchesPage() {
                   <p className="mt-2 text-sm leading-7 text-muted">{match.club.slogan}</p>
                 </div>
                 <div className="rounded-[1.4rem] bg-accent-soft px-4 py-3 text-right">
-                  <p className="text-xs uppercase tracking-[0.24em] text-muted">Match Score</p>
+                  <p className="text-xs uppercase tracking-[0.24em] text-muted">匹配分</p>
                   <p className="mt-1 font-display text-3xl text-ink">{match.score}</p>
                 </div>
               </div>

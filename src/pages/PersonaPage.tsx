@@ -14,7 +14,7 @@ export function PersonaPage() {
     <div className="min-h-screen bg-canvas py-12 text-ink md:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <section className="rounded-5xl border border-line/70 bg-surface/90 p-6 shadow-panel md:p-8">
-          <p className="text-sm font-bold uppercase tracking-[0.32em] text-accent">Persona Snapshot</p>
+          <p className="text-sm font-bold uppercase tracking-[0.32em] text-accent">匹配画像</p>
           <div className="mt-4 grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
             <div>
               <h1 className="text-4xl font-display font-bold leading-tight md:text-5xl">
@@ -59,14 +59,14 @@ export function PersonaPage() {
         <div className="mt-8 grid gap-8 xl:grid-cols-[1.05fr_0.95fr]">
           <section className="rounded-[2.5rem] border border-line/50 bg-white p-8 shadow-sm">
             <div className="rounded-[1.8rem] border border-line/60 bg-surface-strong p-5">
-              <p className="text-xs uppercase tracking-[0.28em] text-muted">Signal Radar</p>
+              <p className="text-xs uppercase tracking-[0.28em] text-muted">能力与偏好雷达</p>
               <div className="mt-4">
                 <SignalRadarPlaceholder signals={persona.signals} />
               </div>
             </div>
 
             <div className="mt-6 rounded-[1.8rem] border border-line/60 bg-surface p-5">
-              <p className="text-xs uppercase tracking-[0.28em] text-muted">Ideal Club Traits</p>
+              <p className="text-xs uppercase tracking-[0.28em] text-muted">更适合你的社团特征</p>
               <div className="mt-4 flex flex-wrap gap-3">
                 {persona.idealClubTraits.map((trait) => (
                   <span
@@ -82,7 +82,7 @@ export function PersonaPage() {
 
           <section className="rounded-[2.5rem] border border-line/50 bg-white p-8 shadow-sm">
             <div className="rounded-[1.8rem] bg-accent-soft p-5">
-              <p className="text-xs uppercase tracking-[0.28em] text-muted">Persona Insight</p>
+              <p className="text-xs uppercase tracking-[0.28em] text-muted">当前提醒</p>
               <p className="mt-4 text-lg leading-8 text-ink">{persona.caution}</p>
             </div>
 
@@ -100,7 +100,7 @@ export function PersonaPage() {
                       <h2 className="mt-2 font-display text-2xl">{match.club.name}</h2>
                     </div>
                     <div className="rounded-[1.2rem] bg-white px-4 py-3 text-right">
-                      <p className="text-xs uppercase tracking-[0.24em] text-muted">Score</p>
+                      <p className="text-xs uppercase tracking-[0.24em] text-muted">匹配分</p>
                       <p className="mt-1 font-display text-3xl">{match.score}</p>
                     </div>
                   </div>
@@ -113,7 +113,7 @@ export function PersonaPage() {
 
         <div className="mt-8">
           <AiDeepAnalysisPanel
-            eyebrow="AI Persona Coach"
+            eyebrow="AI 画像分析"
             title="AI 深度画像分析"
             description="基于当前真实问卷输入、规则画像和 Top 推荐，再补一层更像顾问的语言化解释。即使 AI 不可用，当前页面的画像、雷达图和推荐预览仍然完整可用。"
             buildRequest={() => buildPersonaAnalysisRequest(bundle)}

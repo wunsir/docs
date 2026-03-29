@@ -98,7 +98,7 @@ export function AiDeepAnalysisPanel({
           </button>
         ) : (
           <span className="rounded-full border border-line/80 bg-white/80 px-3 py-2 text-xs uppercase tracking-[0.24em] text-muted">
-            Rule Fallback
+            保持规则结果
           </span>
         )
       }
@@ -135,7 +135,7 @@ export function AiDeepAnalysisPanel({
           <div className="grid gap-4">
             <div className="rounded-[1.5rem] border border-line/70 bg-surface-strong p-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="text-xs uppercase tracking-[0.24em] text-muted">AI Summary</p>
+                <p className="text-xs uppercase tracking-[0.24em] text-muted">AI 分析摘要</p>
                 <span className="rounded-full border border-line/80 bg-white/85 px-3 py-2 text-xs uppercase tracking-[0.2em] text-muted">
                   {result.model} · {formatGeneratedAt(result.generatedAt)}
                 </span>

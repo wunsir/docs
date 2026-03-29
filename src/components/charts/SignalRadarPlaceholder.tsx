@@ -11,7 +11,7 @@ export function SignalRadarPlaceholder({ signals }: SignalRadarPlaceholderProps)
             <div className="h-20 w-20 rounded-full bg-accent/20" />
           </div>
         </div>
-        <div className="absolute inset-0 bg-[linear-gradient(transparent_49%,rgba(15,154,134,0.14)_50%,transparent_51%),linear-gradient(90deg,transparent_49%,rgba(15,154,134,0.14)_50%,transparent_51%)] bg-[length:100%_33%,33%_100%]" />
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(transparent_49%,rgba(15,154,134,0.14)_50%,transparent_51%),linear-gradient(90deg,transparent_49%,rgba(15,154,134,0.14)_50%,transparent_51%)] bg-[length:100%_33%,33%_100%]" />
       </div>
 
       <div className="grid gap-3">
@@ -36,4 +36,3 @@ export function SignalRadarPlaceholder({ signals }: SignalRadarPlaceholderProps)
     </div>
   );
 }
-

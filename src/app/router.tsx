@@ -8,6 +8,7 @@ import { NotFoundPage } from "../pages/NotFoundPage";
 import { PersonaPage } from "../pages/PersonaPage";
 import { QuizPage } from "../pages/QuizPage";
 import { RecruiterPage } from "../pages/RecruiterPage";
+import { RecruiterAccessGate } from "../features/session/RecruiterAccessGate";
 
 export function AppRouter() {
   return (
@@ -20,7 +21,14 @@ export function AppRouter() {
           <Route path="/matches" element={<MatchesPage />} />
           <Route path="/clubs/:clubId" element={<ClubDetailPage />} />
           <Route path="/applications" element={<ApplicationsPage />} />
-          <Route path="/recruiter" element={<RecruiterPage />} />
+          <Route
+            path="/recruiter"
+            element={
+              <RecruiterAccessGate>
+                <RecruiterPage />
+              </RecruiterAccessGate>
+            }
+          />
           <Route path="/home" element={<Navigate replace to="/" />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
@@ -28,4 +36,3 @@ export function AppRouter() {
     </HashRouter>
   );
 }
-

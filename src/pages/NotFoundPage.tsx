@@ -9,7 +9,7 @@ export function NotFoundPage() {
     <div className="space-y-6">
       <PanelCard title="未找到对应页面" eyebrow="404">
         <p className="max-w-2xl text-base leading-8 text-muted">
-          当前路由不在阶段 1 的骨架范围内。HashRouter 已启用，返回首页后可以继续访问已配置的页面入口。
+          你访问的页面不存在或地址已变更。返回首页后，可以继续使用测评、推荐和报名流程。
         </p>
         <Link
           to="/"

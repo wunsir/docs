@@ -181,15 +181,13 @@ export function QuizPage() {
           <div className="border-b border-line/60 px-6 py-6 lg:px-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="font-display text-xs uppercase tracking-[0.34em] text-accent">
-                  Smart Intake
-                </p>
+                <p className="font-display text-xs uppercase tracking-[0.34em] text-accent">智能测评</p>
                 <h1 className="mt-3 font-display text-3xl leading-tight sm:text-4xl">
                   三分钟完成你的社团匹配测评
                 </h1>
               </div>
               <div className="rounded-[1.6rem] border border-line/70 bg-white/80 px-4 py-3 text-right">
-                <p className="text-xs uppercase tracking-[0.24em] text-muted">Completed</p>
+                <p className="text-xs uppercase tracking-[0.24em] text-muted">已完成</p>
                 <p className="mt-1 font-display text-3xl">
                   {completedSteps}/{steps.length}
                 </p>
@@ -199,7 +197,7 @@ export function QuizPage() {
             <div className="mt-6">
               <div className="flex items-center justify-between text-xs uppercase tracking-[0.24em] text-muted">
                 <span>
-                  Step {currentStep + 1} / {steps.length}
+                  第 {currentStep + 1} 题 / 共 {steps.length} 题
                 </span>
                 <span>答案自动保存在当前浏览器</span>
               </div>
@@ -231,7 +229,7 @@ export function QuizPage() {
               <div className="mt-8 grid gap-4">
                 <label className="grid gap-2">
                   <span className="text-xs uppercase tracking-[0.24em] text-muted">
-                    想补充给匹配引擎和 AI 的一句话
+                    想额外补充给系统的一句话
                   </span>
                   <textarea
                     value={questionnaire.freeText}
@@ -326,9 +324,7 @@ export function QuizPage() {
 
         <aside className="space-y-6">
           <section className="rounded-5xl border border-line/70 bg-surface/88 p-6 shadow-panel">
-            <p className="font-display text-xs uppercase tracking-[0.32em] text-muted">
-              Answer Snapshot
-            </p>
+            <p className="font-display text-xs uppercase tracking-[0.32em] text-muted">当前答案概览</p>
             <div className="mt-4 grid gap-3">
               <div className="rounded-[1.5rem] border border-line/70 bg-white/80 px-4 py-4">
                 <p className="text-xs uppercase tracking-[0.24em] text-muted">兴趣方向</p>
@@ -350,14 +346,12 @@ export function QuizPage() {
           </section>
 
           <section className="rounded-5xl border border-line/70 bg-white/85 p-6 shadow-panel">
-            <p className="font-display text-xs uppercase tracking-[0.32em] text-muted">
-              What Happens Next
-            </p>
+            <p className="font-display text-xs uppercase tracking-[0.32em] text-muted">完成后你将看到</p>
             <div className="mt-4 grid gap-3">
               {[
                 "1. 当前答案会实时生成你的画像标签和雷达图。",
-                "2. 推荐页会基于同一份答案重新计算 Top 5 结果。",
-                "3. 你在详情页报名时，会把当下的匹配快照同步进我的申请和社团侧候选池。",
+                "2. 推荐页会基于同一份答案重新计算推荐结果。",
+                "3. 你在详情页报名时，会把当下的匹配快照同步进我的申请和社团管理候选池。",
               ].map((item) => (
                 <div
                   key={item}
