@@ -76,7 +76,7 @@ export function RecruiterPage() {
         <PanelCard title="可管理社团" eyebrow="权限范围">
           <p className="font-display text-5xl text-ink">{managedClubIds.length}</p>
           <p className="mt-3 text-sm leading-7 text-muted">
-            当前 demo 身份只会暴露自己有权限管理的社团。
+            当前身份只会显示自己有权限管理的社团。
           </p>
         </PanelCard>
       </section>

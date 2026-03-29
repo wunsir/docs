@@ -29,7 +29,7 @@ export function AiSettingsPanel() {
     >
       <div className="grid gap-4">
         <div className="rounded-[1.6rem] border border-line/75 bg-[#fff6ef] p-4 text-sm leading-7 text-muted">
-          API Key、Base URL 和 Model 仅保存在当前浏览器的 `localStorage`，不会写入仓库、环境文件或页面源码。
+          AI 配置只保存在当前浏览器，方便你继续体验画像分析和推荐解读，不会影响主流程。
         </div>
 
         <label className="rounded-[1.6rem] border border-line/75 bg-white/75 p-4">
@@ -81,7 +81,7 @@ export function AiSettingsPanel() {
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-xs leading-6 text-muted">
-            当前通过 `browserAiClient` 在浏览器中直连兼容 OpenAI 的接口；后续接代理时不需要重写页面。
+            当前通过浏览器直连兼容 OpenAI 的接口；如果请求失败，只有当前 AI 卡片会降级，不影响其他页面。
           </p>
           <button
             type="button"

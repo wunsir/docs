@@ -27,7 +27,7 @@ function RecruiterAccessDeniedPage() {
     <PageScaffold
       eyebrow="权限受限"
       title="当前身份不能进入社团管理"
-      description="这个 demo 不做真实登录。所有人默认都是学生；只有额外配置了 clubAdmin 权限的身份，才会显示并进入社团管理视图。"
+      description="当前体验默认从学生视角进入；只有额外拥有社团管理权限的身份，才会显示并进入社团管理视图。"
       moduleHints={[
         "你访问的是 /recruiter，但当前身份没有任何可管理社团。",
         "页面不会伪装成 404，也不会静默空白，而是直接解释受限原因。",
@@ -35,7 +35,7 @@ function RecruiterAccessDeniedPage() {
       ]}
       nextSteps={nextSteps}
     >
-      <PanelCard title="如何继续演示" eyebrow="Demo 切换">
+      <PanelCard title="如何继续演示" eyebrow="身份切换">
         <p className="text-sm leading-7 text-muted">
           负责人仍然是学生，只是额外拥有指定社团的管理权限。切换身份后，这个路由会直接展示对应社团的候选池。
         </p>

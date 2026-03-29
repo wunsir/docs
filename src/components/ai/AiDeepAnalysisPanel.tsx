@@ -33,7 +33,7 @@ function buildConfigHint(enabled: boolean, hasConfiguration: boolean) {
     return "已开启 AI，但还缺少 API Key、Base URL 或 Model。补齐后即可单独生成增强分析。";
   }
 
-  return "当前配置已就绪。点击按钮后会用 browserAiClient 直连接口，只刷新当前分析卡片。";
+  return "当前配置已就绪。点击按钮后只会刷新当前分析卡片，不会影响页面其他内容。";
 }
 
 export function AiDeepAnalysisPanel({
