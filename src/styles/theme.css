@@ -1,0 +1,14 @@
+:root {
+  color-scheme: light;
+  --color-canvas: 246 241 233;
+  --color-surface: 255 250 244;
+  --color-surface-strong: 239 247 244;
+  --color-line: 216 224 231;
+  --color-ink: 34 43 68;
+  --color-muted: 100 112 136;
+  --color-accent: 15 154 134;
+  --color-accent-soft: 228 247 241;
+  --color-sun: 244 157 55;
+  --color-coral: 242 106 75;
+}
+
